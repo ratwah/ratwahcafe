@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رتوة كافيه – القائمة</title>
+<style>
+:root{--bg:#faf6f0;--card:#fff;--tx:#2b1d14;--mut:#7a6a5d;--ac:#8a5a36;--ac2:#f1e4d3;--bd:#eadfd1;--dg:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1410;--card:#261c16;--tx:#f3e9de;--mut:#b5a393;--ac:#e0a874;--ac2:#3a2b20;--bd:#3a2c22;--dg:#ff8a7d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1410;--card:#261c16;--tx:#f3e9de;--mut:#b5a393;--ac:#e0a874;--ac2:#3a2b20;--bd:#3a2c22;--dg:#ff8a7d;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+header{text-align:center;padding:28px 16px 16px}
+.logo{width:84px;height:84px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 10px;object-fit:cover}
+img.logo{display:block}
+h1{margin:0;font-size:24px}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.links a{background:var(--card);border:1px solid var(--bd);color:var(--tx);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:680px;margin:0 auto;padding:8px 14px 100px}
+section{margin-top:20px}
+h2{font-size:19px;margin:0 0 10px;color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2)}
+img.im{cursor:zoom-in}
+.ph0{display:flex;align-items:center;justify-content:center;font-size:38px;opacity:.45}
+.meta{padding:10px 11px 12px;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between}
+.name{font-size:15px;font-weight:700;line-height:1.35}
+.price{align-self:flex-start;white-space:nowrap;background:var(--ac2);color:var(--ac);font-weight:700;border-radius:10px;padding:4px 10px;font-size:14px}
+.price small{font-weight:400;font-size:11px;margin-inline-end:3px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 30px}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;cursor:zoom-out}
+#lb img{max-width:94vw;max-height:72vh;border-radius:16px;object-fit:contain}
+#lb b{color:#fff;font-size:18px}
+#lb span{color:#fff;background:rgba(255,255,255,.18);padding:4px 14px;border-radius:999px;font-size:15px}
+/* edit mode */
+.ed .item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.ed .item img,.ph{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--ac2)}
+.ph{border:2px dashed var(--bd);color:var(--mut);font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ed .item img{cursor:pointer}
+input[type=text],input[type=number]{font:inherit;font-size:15px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-width:0}
+.ed .name{flex:1 1 120px;font-weight:400}
+.ed .pin{width:84px}
+.row2{display:flex;gap:6px;align-items:center;width:100%;justify-content:flex-end;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.sm{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.sm.dg{color:var(--dg)}
+.cathead{display:flex;gap:8px;margin-bottom:10px}
+.cathead input{flex:1;font-weight:700;font-size:17px}
+.add{width:100%;border:2px dashed var(--bd);background:transparent;color:var(--ac);border-radius:14px;padding:11px;font:inherit;cursor:pointer;margin-bottom:8px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.panel h2{margin:0}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.fld input[type=text]{width:100%}
+.lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=color]{width:46px;height:36px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);padding:2px}
+.fab{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;border:0;background:var(--ac);color:#fff;font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.bar{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--bd);display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-size:16px;cursor:pointer;background:var(--ac2);color:var(--tx)}
+.bar button.pri{background:var(--ac);color:#fff;font-weight:700}
+.bar button:disabled{opacity:.6}
+#msg{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;background:#222;color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;display:none}
+.dov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.dbox{background:var(--card);color:var(--tx);border-radius:16px;padding:18px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.dbox p{margin:0;font-size:16px}
+.dbox input{font:inherit;font-size:22px;text-align:center;letter-spacing:6px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;width:100%}
+.drow{display:flex;gap:8px}
+.drow button{flex:1;border:0;border-radius:12px;padding:11px;font:inherit;font-size:16px;cursor:pointer;background:var(--ac2);color:var(--tx)}
+.drow button.pri{background:var(--ac);color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<nav id="tabs"></nav>
+<main id="menu"></main>
+<footer id="ft"></footer>
+<div id="lb"></div>
+<div id="ctl"></div>
+<div id="msg"></div>
+<script type="application/json" id="data">{"h":{"name":"رتوة كافيه","sub":"RATWAH Cafe","logo":"","phone":"0552250788","map":"https://maps.app.goo.gl/UDan95ug2XbxteKu7?g_st=ic","ig":"https://instagram.com/ratwahcafe","tt":"https://www.tiktok.com/@ratwahcafe","foot":"الأسعار بالريال السعودي (SAR)","color":""},"cats":[{"n":"مشروبات ساخنة","items":[{"n":"اسبريسو","p":12},{"n":"بيكولو","p":12},{"n":"ماكياتو","p":10,"f":1},{"n":"كورتادو","p":12},{"n":"فلات وايت","p":14},{"n":"لاتيه - كاوبوتشينو","p":13,"f":1},{"n":"سبانيش لاتيه","p":17},{"n":"موكا","p":17},{"n":"وايت موكا","p":17},{"n":"كراميل ماكياتو","p":14,"f":1},{"n":"بيستاشيو لاتيه","p":18},{"n":"امريكانو","p":11},{"n":"قهوة فرنسية","p":12},{"n":"قهوة تركية","p":10},{"n":"هوت تشوكلت","p":15},{"n":"شاي رتوة","p":15}]},{"n":"مشروبات باردة","items":[{"n":"ايس امريكانو","p":11},{"n":"الفريدو","p":11},{"n":"ايس لاتيه","p":15},{"n":"كلاود لاتيه","p":20},{"n":"ايس سبانيش لاتيه","p":17},{"n":"ايس بيستاشيو لاتيه","p":18},{"n":"ايس موكا","p":17},{"n":"ايس وايت موكا","p":17},{"n":"ايس تشوكلت","p":16},{"n":"ايس كراميل ماكياتو","p":17},{"n":"ايس شيكن كلاسيك","p":15},{"n":"ايس شيكن وايت موكا","p":19},{"n":"ايس ماتشا","p":20},{"n":"ايس كركديه","p":8,"f":1}]},{"n":"مشروبات مميزة","items":[{"n":"ايس تي باشن","p":17},{"n":"ايس تي خوخ","p":17},{"n":"رتوة سيجنتشر","p":17},{"n":"يلو باشن فروت","p":16},{"n":"يلو باشن فروت ستروبيري","p":16},{"n":"موهيتو بلو","p":15},{"n":"موهيتو رد","p":15}]},{"n":"الحلويات والمخبوزات","items":[{"n":"بيكان دولتشي","p":23,"i":"/_blob/2abe1eb7221c7ba20a248150dd5955b3"},{"n":"كرانشي تشوكلت","p":23},{"n":"كوكنت بيري","p":23},{"n":"بيري بيكان","p":23},{"n":"دولتشي كيك","p":23},{"n":"كيكة لندن","p":22},{"n":"تشيزكيك مدريد","p":21},{"n":"تشيزكيك لوتس","p":17},{"n":"تشيزكيك بلوبيري","p":17},{"n":"كيكة الجزر","p":17},{"n":"سويس رول","p":15},{"n":"بودنق كوكيز","p":15},{"n":"كوكيز","p":8}]}]}</script>
+<script>
+var SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+var RAW=document.getElementById("data").textContent;
+var data=JSON.parse(RAW),editing=false,dirty=false,assets=null,art=null;
+var tabs=document.getElementById("tabs"),menu=document.getElementById("menu"),ctl=document.getElementById("ctl"),msgEl=document.getElementById("msg"),lb=document.getElementById("lb");
+
+function el(t,o,k){var e=document.createElement(t);if(o)for(var a in o){if(a==="cls")e.className=o[a];else if(a==="txt")e.textContent=o[a];else e[a]=o[a]}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+function toast(s){msgEl.textContent=s;msgEl.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){msgEl.style.display="none"},2600)}
+function mark(){dirty=true}
+function fmt(n){return Number(n||0).toFixed(2)}
+
+/* images */
+function shrink(file,max){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();
+im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+c.toBlob(function(b){URL.revokeObjectURL(u);b?res(b):rej()},"image/jpeg",.84)};im.onerror=rej;im.src=u})}
+function pick(obj,key){var f=document.createElement("input");f.type="file";f.accept="image/*";
+f.onchange=function(){var file=f.files[0];if(!file)return;toast("جاري رفع الصورة…");
+shrink(file,key==="logo"?400:900).then(function(b){return assets.upload(b)}).then(function(r){obj[key]=r.url;mark();render();toast("تم رفع الصورة")}).catch(function(){toast("ما انرفعت الصورة، جرب مرة ثانية")})};f.click()}
+
+/* lightbox */
+function zoom(it){lb.textContent="";lb.appendChild(el("img",{src:it.i,alt:it.n}));lb.appendChild(el("b",{txt:it.n}));
+var s=el("span");if(it.f)s.appendChild(document.createTextNode("ابتداءً من "));s.appendChild(document.createTextNode(fmt(it.p)+" ر.س"));lb.appendChild(s);lb.style.display="flex"}
+lb.onclick=function(){lb.style.display="none"};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.style.display="none"});
+
+function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;mark();render()}
+
+/* header / footer */
+function social(v,base){v=(v||"").trim();if(!v)return"";if(/^https:\/\//i.test(v))return v;return base+v.replace(/^@/,"")}
+function renderHead(){
+var h=data.h,hd=document.getElementById("hd");
+document.title=(h.name||"القائمة")+" – القائمة";
+if(h.color)document.documentElement.style.setProperty("--ac",h.color);else document.documentElement.style.removeProperty("--ac");
+hd.textContent="";
+var lg=h.logo?el("img",{cls:"logo",src:h.logo,alt:""}):el("div",{cls:"logo",txt:"☕"});lg.onclick=tapLogo;hd.appendChild(lg);
+if(h.name)hd.appendChild(el("h1",{txt:h.name}));
+if(h.sub)hd.appendChild(el("p",{cls:"sub",txt:h.sub}));
+var L=[];
+if(h.phone&&h.phone.trim())L.push(el("a",{href:"tel:"+h.phone.replace(/[^0-9+]/g,""),txt:"📞 اتصل"}));
+var m=social(h.map,"");if(m)L.push(el("a",{href:m,txt:"📍 الاتجاهات"}));
+var ig=social(h.ig,"https://instagram.com/");if(ig)L.push(el("a",{href:ig,txt:"إنستغرام"}));
+var tt=social(h.tt,"https://www.tiktok.com/@");if(tt)L.push(el("a",{href:tt,txt:"تيك توك"}));
+if(L.length)hd.appendChild(el("div",{cls:"links"},L));
+document.getElementById("ft").textContent=h.foot||""}
+
+function fld(label,key,ph,ltr){var i=el("input",{type:"text",value:data.h[key]||"",placeholder:ph||"",dir:ltr?"ltr":"rtl",oninput:function(){data.h[key]=i.value;mark();renderHead()}});
+return el("label",{cls:"fld"},[el("span",{txt:label}),i])}
+function headPanel(){var h=data.h;
+var lr=el("div",{cls:"lrow"},[h.logo?el("img",{cls:"logo",src:h.logo,alt:"",style:"margin:0;width:56px;height:56px"}):el("div",{cls:"logo",txt:"☕",style:"margin:0;width:56px;height:56px;font-size:26px"}),
+el("button",{cls:"sm",txt:"📷 رفع شعار",onclick:function(){pick(h,"logo")}})]);
+if(h.logo)lr.appendChild(el("button",{cls:"sm",txt:"حذف الشعار",onclick:function(){h.logo="";mark();render()}}));
+var col=el("input",{type:"color",value:h.color||"#8a5a36",oninput:function(){h.color=col.value;mark();renderHead()}});
+var cr=el("div",{cls:"lrow"},[el("span",{txt:"لون الصفحة",style:"font-size:13px;color:var(--mut)"}),col,el("button",{cls:"sm",txt:"اللون الافتراضي",onclick:function(){h.color="";mark();render()}})]);
+return el("div",{cls:"panel"},[el("h2",{txt:"معلومات الكافيه"}),lr,
+fld("الاسم","name","اسم الكافيه"),fld("الاسم الثاني / الوصف","sub","مثال: RATWAH Cafe"),
+fld("رقم الجوال","phone","05xxxxxxxx",1),fld("رابط الاتجاهات (قوقل ماب)","map","https://maps.app.goo.gl/…",1),
+fld("إنستغرام (الرابط أو اليوزر)","ig","ratwahcafe",1),fld("تيك توك (الرابط أو اليوزر)","tt","ratwahcafe",1),
+fld("النص اللي تحت الصفحة","foot","مثال: الأسعار بالريال السعودي"),cr])}
+
+/* items */
+function viewItem(it){
+var top=it.i?el("img",{cls:"im",src:it.i,alt:it.n,loading:"lazy",onclick:function(){zoom(it)}}):el("div",{cls:"im ph0",txt:"☕"});
+var pr=el("span",{cls:"price"});if(it.f)pr.appendChild(el("small",{txt:"ابتداءً من"}));pr.appendChild(document.createTextNode(fmt(it.p)));
+return el("div",{cls:"card"},[top,el("div",{cls:"meta"},[el("span",{cls:"name",txt:it.n}),pr])])}
+
+function editItem(c,idx){
+var it=c.items[idx];
+var th=it.i?el("img",{src:it.i,alt:"",onclick:function(){pick(it,"i")}}):el("button",{cls:"ph",txt:"📷",onclick:function(){pick(it,"i")}});
+var nm=el("input",{type:"text",cls:"name",value:it.n,placeholder:"اسم الصنف",oninput:function(){it.n=nm.value;mark()}});
+var pi=el("input",{type:"number",cls:"pin",value:it.p,step:"0.5",min:"0",inputMode:"decimal",oninput:function(){it.p=parseFloat(pi.value)||0;mark()}});
+var cb=el("input",{type:"checkbox",checked:!!it.f,onchange:function(){it.f=cb.checked?1:0;mark()}});
+var row=[el("label",{},[cb,document.createTextNode(" ابتداءً من")])];
+if(it.i)row.push(el("button",{cls:"sm",txt:"حذف الصورة",onclick:function(){delete it.i;mark();render()}}));
+row.push(el("button",{cls:"sm",txt:"▲",onclick:function(){move(c.items,idx,-1)}}));
+row.push(el("button",{cls:"sm",txt:"▼",onclick:function(){move(c.items,idx,1)}}));
+row.push(el("button",{cls:"sm dg",txt:"🗑",onclick:function(){dlg("حذف «"+it.n+"»؟").then(function(ok){if(ok){c.items.splice(idx,1);mark();render()}})}}));
+return el("div",{cls:"item"},[th,nm,pi,el("div",{cls:"row2"},row)])}
+
+function render(){
+document.body.classList.toggle("ed",editing);
+renderHead();
+tabs.textContent="";menu.textContent="";ctl.textContent="";
+tabs.style.display=editing?"none":"flex";
+if(editing)menu.appendChild(headPanel());
+data.cats.forEach(function(c,i){
+var b=el("button",{txt:c.n,onclick:function(){document.getElementById("s"+i).scrollIntoView()}});tabs.appendChild(b);
+var s=el("section",{id:"s"+i});
+if(editing){
+var ci=el("input",{type:"text",value:c.n,placeholder:"اسم القسم",oninput:function(){c.n=ci.value;mark()}});
+s.appendChild(el("div",{cls:"cathead"},[ci,
+el("button",{cls:"sm",txt:"▲",onclick:function(){move(data.cats,i,-1)}}),
+el("button",{cls:"sm",txt:"▼",onclick:function(){move(data.cats,i,1)}}),
+el("button",{cls:"sm dg",txt:"🗑",onclick:function(){dlg("حذف القسم «"+c.n+"» بكل أصنافه؟").then(function(ok){if(ok){data.cats.splice(i,1);mark();render()}})}})]));
+c.items.forEach(function(_,j){s.appendChild(editItem(c,j))});
+s.appendChild(el("button",{cls:"add",txt:"＋ إضافة صنف",onclick:function(){c.items.push({n:"",p:0});mark();render()}}));
+}else{
+s.appendChild(el("h2",{txt:c.n}));
+s.appendChild(el("div",{cls:"grid"},c.items.map(viewItem)));
+}
+menu.appendChild(s)});
+if(editing){
+menu.appendChild(el("button",{cls:"add",txt:"＋ إضافة قسم جديد",onclick:function(){data.cats.push({n:"قسم جديد",items:[]});mark();render()}}));
+var sv=el("button",{cls:"pri",txt:"حفظ ونشر",onclick:function(){save(sv)}});
+ctl.appendChild(el("div",{cls:"bar"},[sv,el("button",{txt:"إلغاء",onclick:function(){var go=function(){data=JSON.parse(RAW);editing=false;dirty=false;render()};if(!dirty)go();else dlg("تبي تلغي كل التعديلات؟").then(function(ok){if(ok)go()})}})]));
+}
+spy()}
+
+function spy(){if(editing)return;var secs=[].slice.call(document.querySelectorAll("section")),btns=[].slice.call(tabs.children),cur=0;
+secs.forEach(function(s,i){if(s.getBoundingClientRect().top<120)cur=i});
+btns.forEach(function(b,i){b.classList.toggle("on",i===cur)});
+var a=btns[cur];if(a)tabs.scrollTo({left:a.offsetLeft-tabs.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}
+window.addEventListener("scroll",spy,{passive:true});
+
+function save(btn){
+data.cats.forEach(function(c){c.items=c.items.filter(function(it){return it.n&&it.n.trim()})});
+var json=JSON.stringify(data).replace(/</g,"\\u003c");
+var open='<script type="application/json" id="data">',end="</"+"script>";
+var a=SRC.indexOf(open),b=SRC.indexOf(end,a);
+if(a<0||b<0){toast("صار خطأ، جرب مرة ثانية");return}
+var html=SRC.slice(0,a+open.length)+json+SRC.slice(b);
+btn.disabled=true;btn.textContent="جاري النشر…";
+art.publish(html).then(function(){toast("تم النشر")}).catch(function(e){
+btn.disabled=false;btn.textContent="حفظ ونشر";
+toast(e&&e.code==="conflict"?"تم تحديث الصفحة من مكان ثاني":"ما انحفظت التعديلات")})}
+
+/* admin lock */
+var PINH="4b842497f77cd960a97690808d2725d388fa48f2852c4e521453e5f5bfcee282",fails=0,lockUntil=0,tapN=0,tapT=0;
+function dlg(msg,pin){return new Promise(function(res){
+var ov=el("div",{cls:"dov"}),inp=null,box=el("div",{cls:"dbox"});
+box.appendChild(el("p",{txt:msg}));
+if(pin){inp=el("input",{type:"password",inputMode:"numeric",placeholder:"••••",autocomplete:"off"});box.appendChild(inp)}
+var done=function(v){ov.remove();res(v)};
+box.appendChild(el("div",{cls:"drow"},[el("button",{cls:"pri",txt:pin?"دخول":"نعم",onclick:function(){done(pin?inp.value:true)}}),el("button",{txt:"إلغاء",onclick:function(){done(pin?null:false)}})]));
+ov.appendChild(box);document.body.appendChild(ov);if(inp)inp.focus()})}
+function sha(x){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("ratwah:"+x)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(v){return("0"+v.toString(16)).slice(-2)}).join("")})}
+function askPin(){
+if(editing||!assets||!art||!window.crypto||!crypto.subtle)return;
+if(Date.now()<lockUntil){toast("حاول بعد دقيقة");return}
+dlg("الرقم السري لوضع الإدارة",true).then(function(v){if(v===null)return;
+sha(String(v).trim()).then(function(h){if(h===PINH){fails=0;editing=true;render();window.scrollTo(0,0)}else{fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}toast("الرقم السري غلط")}})})}
+function tapLogo(){var n=Date.now();tapN=(n-tapT>2500)?1:tapN+1;tapT=n;if(tapN>=5){tapN=0;askPin()}}
+window.addEventListener("hashchange",function(){if(location.hash==="#admin")askPin()});
+
+render();
+if(window.claude&&claude.use){
+Promise.all([claude.use("assets"),claude.use("artifact")]).then(function(r){assets=r[0];art=r[1];if(!editing)render();if(location.hash==="#admin")askPin()}).catch(function(){});
+}
+</script></body></html>
